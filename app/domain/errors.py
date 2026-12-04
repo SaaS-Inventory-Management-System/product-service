@@ -14,3 +14,6 @@ class CategoryNotFoundError(Exception):
 
 class CategoryInUseError(Exception):
     pass
+
+class TenantMismatchError(Exception):
+    pass

@@ -17,10 +17,12 @@ class Article:
         if not self.name:
             raise ValueError("Article name cannot be left blank.")
 
-        if not self.sku.strip():
+        self.sku = self.sku.strip()
+        if not self.sku:
             raise ValueError("Article code cannot be left blank.")
 
-        if not self.unit.strip():
+        self.unit = self.unit.strip()
+        if not self.unit:
             raise ValueError("The unit of measurement cannot be empty.")
 
     def with_updated_details(
