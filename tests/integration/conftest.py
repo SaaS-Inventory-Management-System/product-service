@@ -1,4 +1,6 @@
 import os
+import subprocess
+import sys
 
 import pytest
 from dotenv import load_dotenv
@@ -58,7 +60,14 @@ def db_engine():
                 f"Connected to unexpected database: {actual_database}"
             )
 
-        # Tables must already exist through Alembic migrations.
+        # Apply migrations only after verifying the actual test database.
+        subprocess.run(
+            [sys.executable, "-m", "alembic", "upgrade", "head"],
+            env={**os.environ, "DATABASE_URL": test_url},
+            check=True,
+        )
+
+        # Verify that migrations created the required tables.
         inspector = inspect(engine)
 
         required_tables = {
@@ -74,7 +83,7 @@ def db_engine():
         if missing_tables:
             pytest.fail(
                 f"Missing tables in test database: {missing_tables}. "
-                "Run Alembic migrations first."
+                "Check the Alembic migrations."
             )
 
         yield engine
