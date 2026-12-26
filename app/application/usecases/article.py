@@ -156,5 +156,10 @@ class DeleteArticle:
         deleted_article = article.mark_deleted()
         self.repository.save(deleted_article)
 
+class ArticleExists:
+    def __init__(self, repository: ArticleRepository):
+        self.repository = repository
 
+    def __call__(self, tenant_id: UUID, article_id: UUID) -> bool:
+        return self.repository.get_by_id(tenant_id, article_id) is not None
 
